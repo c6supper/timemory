@@ -40,6 +40,10 @@
 #    include <sys/times.h>
 #    include <unistd.h>
 
+#if defined(__QNX__)
+#define CLOCK_MONOTONIC_RAW CLOCK_MONOTONIC
+#endif
+
 #elif defined(TIMEMORY_WINDOWS)
 //
 //  Windows does not have tms definition

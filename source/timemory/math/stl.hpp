@@ -309,7 +309,7 @@ template <typename Lhs, typename Rhs,
 Lhs
 operator/(Lhs lhs, const Rhs& rhs)
 {
-    return (lhs /= rhs);
+    return (lhs = lhs / rhs);
 }
 
 //--------------------------------------------------------------------------------------//

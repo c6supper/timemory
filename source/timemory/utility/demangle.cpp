@@ -40,7 +40,7 @@
 
 namespace tim
 {
-#if defined(TIMEMORY_UNIX)
+#if defined(TIMEMORY_UNIX) && !defined(__QNX__)
 //
 std::string
 demangle_backtrace(const char* cstr)

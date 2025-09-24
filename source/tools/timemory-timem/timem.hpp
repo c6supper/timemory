@@ -827,7 +827,9 @@ create_signal_handler(int sig, signal_handler& sh, void (*func)(int))
         return;
     sh.m_custom_sigaction.sa_handler = func;
     sigemptyset(&sh.m_custom_sigaction.sa_mask);
+#if !defined(__QNX__)
     sh.m_custom_sigaction.sa_flags = SA_RESTART;
+#endif
     if(sigaction(sig, &sh.m_custom_sigaction, &sh.m_original_sigaction) == -1)
     {
         std::cerr << "Failed to create signal handler for " << sig << std::endl;

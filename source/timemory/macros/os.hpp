@@ -61,7 +61,7 @@
 #    if !defined(TIMEMORY_UNIX)
 #        define TIMEMORY_UNIX 1
 #    endif
-#elif defined(__unix__) || defined(__unix) || defined(unix)
+#elif defined(__unix__) || defined(__unix) || defined(unix) || defined(__QNX__)
 #    if !defined(TIMEMORY_UNIX)
 #        define TIMEMORY_UNIX 1
 #    endif
@@ -113,6 +113,13 @@
 #        include <WinSock2.h>
 #    endif
 #    include <Windows.h>
+#endif
+
+#if defined(__QNX__)
+#define WAIT_ANY (-1)
+static inline const char *getusershell(void) {
+    return "/bin/sh";
+}
 #endif
 
 //--------------------------------------------------------------------------------------//

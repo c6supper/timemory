@@ -34,7 +34,7 @@
 #    include <libunwind.h>
 #endif
 
-#if defined(TIMEMORY_UNIX)
+#if defined(TIMEMORY_UNIX) && !defined(__QNX__)
 #    include <execinfo.h>
 #endif
 
@@ -52,7 +52,7 @@
 
 namespace tim
 {
-#if defined(TIMEMORY_UNIX)
+#if defined(TIMEMORY_UNIX) && !defined(__QNX__)
 //
 TIMEMORY_UTILITY_INLINE std::string
                         demangle_backtrace(const char* cstr);

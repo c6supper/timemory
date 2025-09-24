@@ -360,7 +360,11 @@ private:
     struct persistent_data
     {
         bool                    m_active = false;
+#if defined(__QNX__)
+        int                     m_flags  = SA_SIGINFO;
+#else
         int                     m_flags  = SA_RESTART | SA_SIGINFO;
+#endif
         double                  m_delay  = 0.001;
         double                  m_freq   = 1.0 / 2.0;
         sigaction_t             m_custom_sigaction;
@@ -687,7 +691,11 @@ sampler<CompT<Types...>, N, SigIds...>::configure(std::set<int> _signals, int _v
 
         _custom_sa.sa_handler   = &this_type::execute;
         _custom_sa.sa_sigaction = &this_type::execute;
+#if defined(__QNX__)
+        _custom_sa.sa_flags     = SA_SIGINFO;
+#else
         _custom_sa.sa_flags     = SA_RESTART | SA_SIGINFO;
+#endif
 
         // start the interval timer
         for(const auto& itr : _signals)

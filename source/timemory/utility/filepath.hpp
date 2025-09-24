@@ -43,7 +43,9 @@
 
 #if defined(TIMEMORY_UNIX)
 #    include <cxxabi.h>
-#    include <execinfo.h>
+#if !defined(__QNX__)
+#include <execinfo.h>
+#endif
 #    include <sys/stat.h>
 #    include <sys/types.h>
 #elif defined(TIMEMORY_WINDOWS)

@@ -37,7 +37,7 @@ namespace tim
 TIMEMORY_UTILITY_LINKAGE(bool)
 launch_process(const char* cmd, const std::string& extra, std::ostream* os)
 {
-#if !defined(TIMEMORY_WINDOWS)
+#if !defined(TIMEMORY_WINDOWS) && !defined(__QNX__)
     auto                       delim = delimit(cmd, " \t");
     tim::popen::TIMEMORY_PIPE* fp    = nullptr;
     if(delim.size() < 2)

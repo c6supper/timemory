@@ -214,6 +214,7 @@ cd timemory-compiler-instrument-example
 mkdir build
 cd build
 cmake -DTIMEMORY_BUILD_EXAMPLES=ON -DTIMEMORY_BUILD_TOOLS=ON -DTIMEMORY_BUILD_COMPILER_INSTRUMENTATION=ON ..
+(For QNX7, cmake -DTIMEMORY_BUILD_EXAMPLES=ON -DTIMEMORY_BUILD_TOOLS=ON -DTIMEMORY_BUILD_COMPILER_INSTRUMENTATION=ON -DTIMEMORY_USE_LIBUNWIND=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_TOOLCHAIN_FILE=../cmake/Modules/QNXToolchain.cmake -Dlibunwind_LIBRARY={your_libunwind_path}/lib -Dlibunwind_INCLUDE_DIR={your_libunwind_path}/include  ..)
 cmake --build . --target ex_compiler_instrument
 ```
 

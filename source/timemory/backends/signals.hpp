@@ -32,7 +32,9 @@
 
 #if defined(TIMEMORY_UNIX)
 #    include <cxxabi.h>
-#    include <execinfo.h>  // for StackBacktrace()
+#if !defined(__QNX__)
+#include <execinfo.h>
+#endif
 #endif
 
 #if defined(TIMEMORY_LINUX)

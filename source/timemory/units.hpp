@@ -103,7 +103,7 @@ static constexpr int64_t GiB = 1024 * MiB;
 static constexpr int64_t TiB = 1024 * GiB;
 static constexpr int64_t PiB = 1024 * TiB;
 
-#if defined(TIMEMORY_LINUX)
+#if defined(TIMEMORY_LINUX) || defined(__QNX__)
 
 inline int64_t
 get_page_size()

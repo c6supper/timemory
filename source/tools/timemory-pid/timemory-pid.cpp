@@ -93,7 +93,11 @@ main(int argc, char** argv)
     //    ofs.close();
 
     // ignore this signal so it doesn't cause this exe to exit
+#if defined(__QNX__)
+    signal(TIMEM_PID_SIGNAL, SIG_IGN);
+#else
     sigignore(TIMEM_PID_SIGNAL);
+#endif
     // send signal to parent
     killpg(monitoring_pid, TIMEM_PID_SIGNAL);
     // make it the default again
